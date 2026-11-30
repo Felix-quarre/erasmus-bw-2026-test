@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Méthode Outcome, Structure, Build</title>
+<style>
+:root {
+  /* Layout: une colonne de lecture, un fil vertical qui relie les cinq étapes comme sur le tableau. */
+  --bg: #eef1f4;
+  --fg: #14202b;
+  --muted: #536273;
+  --denim: #2c4a6b;
+  --line: #c5ced8;
+  --card: #ffffff;
+  --accent: #b5542d;
+  --display: "Rokkitt", Georgia, serif;
+  --body: "Archivo", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1820;
+    --fg: #e8edf2;
+    --muted: #9aa8b6;
+    --denim: #8fb3d9;
+    --line: #2b3a48;
+    --card: #17222d;
+    --accent: #e08a5f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1820;
+  --fg: #e8edf2;
+  --muted: #9aa8b6;
+  --denim: #8fb3d9;
+  --line: #2b3a48;
+  --card: #17222d;
+  --accent: #e08a5f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 var(--body);
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+}
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 48px 64px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(40px, 8vw, 64px); }
+h2 { font-size: 34px; }
+h3 { font-size: 22px; }
+p { margin: 0; }
+.kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--muted); }
+.intro { margin-top: 20px; font-size: 19px; max-width: 60ch; }
+.intro strong { color: var(--denim); }
+.note { margin-top: 16px; color: var(--muted); font-size: 14px; }
+
+.flow { position: relative; margin-top: 56px; display: grid; gap: 28px; padding-left: 0; }
+.flow::before {
+  content: ""; position: absolute; left: 22px; top: 22px; bottom: 22px;
+  width: 2px; background: var(--line);
+}
+.step { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 20px; }
+.dot {
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--denim); color: var(--bg);
+  font: 700 20px/1 var(--display);
+  position: relative; z-index: 1;
+}
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 20px 22px; min-width: 0;
+}
+.card h2 { margin-bottom: 8px; }
+.card p + p { margin-top: 10px; }
+.q { color: var(--denim); font-weight: 600; }
+.eg { color: var(--muted); font-size: 15px; }
+.warn { border-left: 3px solid var(--accent); padding-left: 12px; margin-top: 12px; font-size: 15px; }
+.split { display: grid; gap: 10px; margin-top: 12px; }
+@media (min-width: 560px) { .split { grid-template-columns: 1fr 1fr; } }
+.way { border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px; }
+.way b { display: block; font-family: var(--display); font-size: 20px; color: var(--denim); }
+
+.loop { margin-top: 12px; font-size: 15px; color: var(--muted); }
+.loop b { color: var(--accent); font-weight: 600; }
+
+.template {
+  margin-top: 56px; background: var(--denim); color: var(--bg);
+  border-radius: 14px; padding: 24px 26px;
+}
+.template h2 { color: var(--bg); }
+.template p { margin-top: 12px; font-size: 18px; }
+.template code {
+  display: block; margin-top: 14px; padding: 14px 16px; border-radius: 10px;
+  background: rgba(255, 255, 255, .12); font: 16px/1.5 ui-monospace, Menlo, monospace;
+  white-space: pre-wrap; overflow-x: auto;
+}
+.foot { margin-top: 40px; color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .step { animation: rise .5s ease both; }
+  .step:nth-child(2) { animation-delay: .08s; }
+  .step:nth-child(3) { animation-delay: .16s; }
+  .step:nth-child(4) { animation-delay: .24s; }
+  .step:nth-child(5) { animation-delay: .32s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+</style>
+
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">Riga · BIP · méthode</p>
+  <h1>Outcome, Structure, Build</h1>
+  <p class="intro">Tu hésites à commencer ? C'est normal, et c'est le bon point de départ. La méthode ne commence pas par un outil. Elle commence par une question : <strong>qu'est-ce qu'un acheteur reçoit à la fin ?</strong></p>
+  <p class="note">Lecture probable du tableau photographié en cours. Le mot du bloc « Build » est difficile à lire, et j'ai retenu les deux voies « locally » et « vocal ».</p>
+
+  <ol class="flow" style="list-style:none">
+    <li class="step">
+      <div class="dot">1</div>
+      <div class="card">
+        <p class="kicker">Outcome</p>
+        <h2>Le résultat</h2>
+        <p class="q">Qu'est-ce que la personne achète, concrètement ?</p>
+        <p class="eg">Pas « de l'aide avec l'IA ». Plutôt : trois clips verticaux de 30 secondes, sous-titrés, livrés en deux jours.</p>
+      </div>
+    </li>
+    <li class="step">
+      <div class="dot">2</div>
+      <div class="card">
+        <p class="kicker">Structure</p>
+        <h2>Le plan</h2>
+        <p class="q">Quelles parties, dans quel ordre, et qu'est-ce qui dépend de quoi ?</p>
+        <p class="eg">Pour une fiche Vinted : titre, photos, état, taille, prix, puis la phrase qui rassure. L'ordre compte autant que le contenu.</p>
+      </div>
+    </li>
+    <li class="step">
+      <div class="dot">3</div>
+      <div class="card">
+        <p class="kicker">Content</p>
+        <h2>Le contenu</h2>
+        <p class="q">Qu'est-ce qui va dans chaque partie, avec de vraies informations ?</p>
+        <p class="eg">Les vraies mesures, les vrais prix, les vraies phrases des clientes. Pour Jineu, le ton de Justine vaut mieux qu'un ton générique.</p>
+      </div>
+    </li>
+    <li class="step">
+      <div class="dot">4</div>
+      <div class="card">
+        <p class="kicker">Build</p>
+        <h2>On construit</h2>
+        <p class="q">Par quelle voie ?</p>
+        <div class="split">
+          <div class="way"><b>Locally</b>Sur ton ordi, avec Claude Code ou Codex. Tu vois le fichier, tu peux revenir en arrière.</div>
+          <div class="way"><b>Vocal</b>À la voix, en parlant à l'IA. Plus rapide pour une première version, moins précis pour les détails.</div>
+        </div>
+      </div>
+    </li>
+    <li class="step">
+      <div class="dot">5</div>
+      <div class="card">
+        <p class="kicker">Correct</p>
+        <h2>On corrige, puis on revient</h2>
+        <p class="q">Qu'est-ce qui ne marche pas encore ?</p>
+        <p class="eg">Tu testes sur ton téléphone, tu notes ce qui cloche, et tu repasses par Build. La flèche du tableau revient en arrière : la correction n'est pas une fin, c'est une boucle.</p>
+        <p class="loop"><b>↺ Retour à Build</b> tant que le résultat n'est pas celui de l'étape 1.</p>
+        <div class="warn">Règle simple : si la correction change le résultat promis, reviens à l'étape 1, pas seulement à Build.</div>
+      </div>
+    </li>
+  </ol>
+
+  <section class="template">
+    <h2>Ta première étape</h2>
+    <p>Écris une seule phrase avant d'ouvrir un outil :</p>
+    <code>Pour [qui], je livre [quel résultat], avec [quelles infos], en [combien de temps], pour [quel prix].</code>
+    <p style="font-size:15px;opacity:.85">Si tu n'arrives pas à remplir un des crochets, c'est là que tu dois commencer.</p>
+  </section>
+
+  <p class="foot">Page de travail, à compléter au fil des sessions à Riga.</p>
+</main>
+</body>
+</html>
