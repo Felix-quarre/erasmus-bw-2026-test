@@ -65,7 +65,6 @@ header p{font-size:20px;margin-top:18px;max-width:28em}
 .margin .pen{color:#b23f2b;margin-top:12px;transform:rotate(-2deg)}
 
 /* jeans back pocket */
-.now{margin-top:80px;display:flex;justify-content:center}
 .pocket{background:var(--denim) repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px);color:#fff;width:100%;max-width:640px;padding:14px 14px 68px;clip-path:polygon(0 0,100% 0,100% calc(100% - 56px),50% 100%,0 calc(100% - 56px))}
 .pocket>div{border:3px dashed var(--thread);padding:30px 28px;text-align:center}
 .pocket h2{font-size:38px;margin-bottom:12px}
@@ -74,6 +73,12 @@ footer{padding:60px 0 70px;text-align:center}
 footer h2{font-size:clamp(34px,7vw,50px)}
 footer p{margin-top:12px}
 @media(max-width:560px){.label{grid-template-columns:1fr}.size{border-left:0;border-top:3px solid var(--ink);padding:18px}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin-top:22px}
+.chips li{border:2px dashed var(--thread);padding:3px 14px;font-weight:500;font-size:15px}
+.part>h2{margin-bottom:32px}
+.now{display:flex;justify-content:center}
+.pocket h3{font-size:36px;margin-bottom:10px}
+.part .pitch{margin-top:44px}
 </style>
 </head>
 <body>
@@ -81,25 +86,27 @@ footer p{margin-top:12px}
   <div class="wrap hero">
     <div>
       <h1>Hi, I'm Félix.</h1>
-      <p>Belgian, second year in E-Business at EPHEC. At 14 I won a raffle for a pair of Jordans, sold them the same night, and got hooked on building things.</p>
+      <p>I'm a second year E-Business student at EPHEC, in Belgium. I've been selling online since I was 14.</p>
+      <ul class="chips" aria-label="Business interests">
+        <li>Reselling</li><li>E-commerce</li><li>AI tools</li><li>Upcycling</li>
+      </ul>
     </div>
     <figure class="polaroid">
       <div class="photo">FQ</div>
-      <figcaption class="pen">me, in Riga</figcaption>
+      <figcaption class="pen">Félix</figcaption>
     </figure>
   </div>
 </header>
 
 <main class="wrap">
   <section class="part">
-    <h2>1. Things I've done</h2>
-    <p class="lead">Three projects, all started small.</p>
+    <h2>1. What I've done</h2>
 
     <div class="shoebox">
       <div class="label">
         <div>
           <h3>Reselling sneakers</h3>
-          <p>Raffles, Discord groups, shop openings. I learned to spot demand early, and what it feels like when a whole market drops.</p>
+          <p>I started at 14, buying through raffles and shop releases and selling the pairs online.</p>
         </div>
         <div class="size"><b>200+</b><span>pairs sold</span><div class="bars" aria-hidden="true"></div></div>
       </div>
@@ -107,50 +114,46 @@ footer p{margin-top:12px}
 
     <div class="duo">
       <div class="kraft"><div>
-        <p class="pen">first made at home with my mum</p>
         <h3>Firelighters</h3>
-        <p>My high school mini-company. From the idea to the packaging to the pitch on stage, and into the top 20 in Belgium.</p>
+        <p>A high school mini-company, from the idea at home to the pitch on stage. It reached the top 20 in Belgium.</p>
       </div></div>
       <div class="note">
         <h3>Summer jobs</h3>
-        <p>One Facebook post in my village filled a whole month with gardening work. I learned to quote, negotiate and stand by my price.</p>
+        <p>One Facebook post filled a whole month with gardening work. I handled the clients, the quotes and the prices.</p>
       </div>
     </div>
   </section>
 
   <section class="part">
-    <h2>2. What I'm into</h2>
-    <p class="lead">On the pitch and behind the laptop.</p>
+    <h2>2. What I do now</h2>
 
-    <div class="pitch">
-      <h3>Field hockey</h3>
-      <p>On grass, not on ice. I've played since I was little. In season: training on Tuesday nights, match on Sunday.</p>
-      <div class="circle" aria-hidden="true"></div>
+    <div class="now">
+      <div class="pocket"><div>
+        <h3>An upcycling brand</h3>
+        <p>With my cousins, I'm creating a brand of children's clothing made from old jeans.</p>
+      </div></div>
     </div>
 
     <div class="duo">
       <div class="tag">
-        <h3>Second life</h3>
-        <p>I still resell clothes online. A good jacket deserves another owner.</p>
+        <h3>Reselling</h3>
+        <p>I resell second-hand clothes online.</p>
       </div>
       <div class="margin">
-        <h3>Brands and AI</h3>
-        <p>I like taking small e-commerce brands apart to see how they work. I also build my own AI tools.</p>
-        <p class="pen">an AI that knows your story answers better</p>
+        <h3>AI tools</h3>
+        <p>I build my own AI tools to organise my projects and work faster.</p>
       </div>
     </div>
 
-    <div class="now">
-      <div class="pocket"><div>
-        <h2>Right now</h2>
-        <p>My cousin runs a kids' clothing shop in Australia. With her and her brother, we're creating an upcycling brand for children, made from old jeans.</p>
-      </div></div>
+    <div class="pitch">
+      <h3>And field hockey</h3>
+      <p>I've played since I was a child.</p>
+      <div class="circle" aria-hidden="true"></div>
     </div>
   </section>
 
   <footer>
     <h2>What are you working on?</h2>
-    <p>I'm better one to one than in a big group, so come and say hi.</p>
   </footer>
 </main>
 </body>
