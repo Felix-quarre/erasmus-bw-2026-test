@@ -89,6 +89,11 @@ footer p{margin-top:12px}
 .links a:focus-visible{outline:3px solid var(--thread);outline-offset:2px}
 .pocket a{color:#fff;font-weight:700;text-underline-offset:4px;text-decoration-color:var(--thread)}
 .pocket h3.project{font-size:28px;margin-top:26px;padding-top:22px;border-top:2px dashed var(--thread)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.pair img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:8px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.16)}
+.pair img:first-child{transform:rotate(-1deg)}
+.pair img:last-child{transform:rotate(1deg)}
+@media(max-width:560px){.pair{gap:8px}.pair img{border-width:4px}}
 </style>
 </head>
 <body>
@@ -130,9 +135,13 @@ footer p{margin-top:12px}
         <p>My high school mini-company, made from egg cartons, wax and wood shavings. We handled the product, the packaging and the sales at Christmas markets and school events. It reached the top 20 in Belgium, with a pitch on stage.</p>
       </div></div>
       <div class="note">
-        <h3>Summer jobs</h3>
-        <p>One Facebook post filled a whole month with gardening, gutter and roof jobs. After that, clients came by word of mouth, with no advertising. I learned to make a quote, negotiate and keep my price.</p>
+        <h3>Garden and roof jobs</h3>
+        <p>One Facebook post filled a whole month with work: gardening, roof cleaning and gutter cleaning. After that, clients came by word of mouth. I learned to make a quote, negotiate and keep my price.</p>
       </div>
+    </div>
+    <div class="pair">
+      <img src="roof-cleaning.jpg" alt="Cleaning a chimney and tiled roof from a roof ladder" loading="lazy">
+      <img src="roof.jpg" alt="View from the roof with a ladder and boots, during a cleaning job" loading="lazy">
     </div>
   </section>
 
@@ -162,9 +171,13 @@ footer p{margin-top:12px}
     </div>
 
     <div class="pitch">
-      <h3>And field hockey</h3>
-      <p>I've played since I was a child and I still play today. I also enjoy tennis and swimming, and I like talking about sport and performance.</p>
+      <h3>Field hockey and skiing</h3>
+      <p>I've played hockey since I was a child and I still play today. I also love skiing. Tennis and swimming are part of it too.</p>
       <div class="circle" aria-hidden="true"></div>
+    </div>
+    <div class="pair">
+      <img src="hockey.jpg" alt="A field hockey match, stick raised" loading="lazy">
+      <img src="ski.jpg" alt="Walking up a snowy couloir with skis on the backpack" loading="lazy">
     </div>
   </section>
 
