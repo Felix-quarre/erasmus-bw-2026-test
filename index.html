@@ -79,6 +79,12 @@ footer p{margin-top:12px}
 .now{display:flex;justify-content:center}
 .pocket h3{font-size:36px;margin-bottom:10px}
 .part .pitch{margin-top:44px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.shots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border:6px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.14)}
+.shots img:nth-child(1){transform:rotate(-1.5deg)}
+.shots img:nth-child(3){transform:rotate(1.5deg)}
+.shots-note{text-align:center;margin-top:14px}
+@media(max-width:560px){.shots{gap:6px}.shots img{border-width:3px}}
 </style>
 </head>
 <body>
@@ -111,6 +117,13 @@ footer p{margin-top:12px}
         <div class="size"><b>200+</b><span>pairs sold</span><div class="bars" aria-hidden="true"></div></div>
       </div>
     </div>
+
+    <div class="shots">
+      <img src="sneakers1.jpg" alt="Brown and white Nike sneakers with a Sneak Flexx card" loading="lazy">
+      <img src="sneakers2.jpg" alt="Blue and white Nike sneakers with a Sneak Flexx card" loading="lazy">
+      <img src="sneakers3.jpg" alt="Black New Balance sneakers with a Sneak Flexx card" loading="lazy">
+    </div>
+    <p class="pen shots-note">my own product photos, under the name Sneak Flexx</p>
 
     <div class="duo">
       <div class="kraft"><div>
