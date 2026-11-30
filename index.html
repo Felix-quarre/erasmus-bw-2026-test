@@ -4,190 +4,232 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Félix Quarre</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@500;700;800&family=Archivo:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<meta name="description" content="E-Business student in Belgium. Reselling, upcycling, AI tools and investing.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@500;700;800&family=Archivo:wght@400;500;700&display=swap">
 <style>
-:root{--paper:#f4f5f3;--ink:#17202b;--denim:#243f63;--thread:#e0a04e;--kraft:#c9a77a;--turf:#1f6b4a;--box:#1f7a4d}
+/* One idea for the whole page: a pair of jeans.
+   Denim panels, white sewn-on labels, the same stitch everywhere. */
+:root{--paper:#f4f5f3;--ink:#17202b;--denim:#243f63;--thread:#e0a04e}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:hidden}
-.wrap{max-width:880px;margin:0 auto;padding:0 22px}
-h1,h2,h3{font-family:Rokkitt,Georgia,serif;line-height:1.05;text-wrap:balance}
-.pen{font:26px/1.1 "Nanum Pen Script",cursive}
-
-header{background:var(--denim);color:#fff;padding:56px 0 60px;position:relative}
-header::after{content:"";position:absolute;left:0;right:0;bottom:10px;border-bottom:3px dashed var(--thread);box-shadow:0 -7px 0 -5px transparent}
-.hero{display:flex;flex-wrap:wrap;gap:36px;align-items:center;justify-content:space-between}
-.hero>div:first-child{flex:1 1 340px}
+img{display:block}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Rokkitt,Georgia,serif;line-height:1.08;text-wrap:balance}
 h1{font-size:clamp(48px,8vw,74px);font-weight:800}
-header p{font-size:20px;margin-top:18px;max-width:28em}
-.polaroid{background:#fff;color:var(--ink);padding:12px 12px 8px;width:290px;max-width:100%;transform:rotate(2deg);box-shadow:0 12px 24px rgba(0,0,0,.3);text-align:center;position:relative}
-.polaroid::before{content:"";position:absolute;top:-12px;left:60px;width:70px;height:24px;background:rgba(224,160,78,.75);transform:rotate(-4deg)}
-.photo{display:block;width:100%;height:auto}
-.polaroid .pen{margin-top:6px}
+h2{font-size:clamp(36px,7vw,52px)}
+h3{font-size:32px;margin-bottom:10px}
+p+p{margin-top:12px}
 
-.part{padding-top:72px}
-.part>h2{font-size:clamp(36px,7vw,52px)}
-.part>.lead{margin:8px 0 36px;max-width:32em}
+/* denim */
+.denim{background:var(--denim) repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 2px,transparent 2px 5px);color:#fff}
+.denim a{color:#fff;font-weight:700;text-underline-offset:4px;text-decoration-color:var(--thread)}
+header,footer{position:relative;padding:60px 0 66px}
+header::after,footer::before{content:"";position:absolute;left:0;right:0;border-bottom:3px dashed var(--thread)}
+header::after{bottom:11px}
+footer::before{top:11px}
+.panel{padding:40px 34px;outline:3px dashed var(--thread);outline-offset:-13px}
+.pocket{padding:14px 14px 68px;clip-path:polygon(0 0,100% 0,100% calc(100% - 56px),50% 100%,0 calc(100% - 56px))}
+.pocket>div{border:3px dashed var(--thread);padding:32px 26px;text-align:center}
 
-/* shoebox end label */
-.shoebox{background:var(--ink);padding:22px;transform:rotate(-.6deg)}
-.label{background:#fff;display:grid;grid-template-columns:1fr auto}
-.label>div{padding:22px}
-.label h3{font-size:34px;margin-bottom:10px}
-.size{border-left:3px solid var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:130px}
-.size b{font:800 52px/1 Rokkitt,serif}
-.bars{height:34px;width:96px;margin-top:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px,var(--ink) 5px 6px,transparent 6px 10px)}
+/* white label sewn on */
+.label{background:#fff;padding:32px 30px;outline:2px dashed var(--thread);outline-offset:-9px;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.label b.n{display:block;font:800 46px/1 Rokkitt,serif;color:var(--denim);margin-bottom:2px}
+.label .of{font-weight:500;margin-bottom:14px}
 
-.duo{display:flex;flex-wrap:wrap;gap:30px;margin-top:34px}
-.duo>*{flex:1 1 300px}
-/* kraft wrapper of the firelighters */
-.kraft{background:var(--kraft);padding:14px;transform:rotate(1deg)}
-.kraft>div{border:2px solid #4a3418;padding:22px;height:100%;color:#2e2010;text-align:center}
-.kraft h3{font-size:34px;margin:8px 0}
-/* torn job note */
-.note{background:#fffbe9 repeating-linear-gradient(transparent 0 29px,#c9d6e8 29px 30px);padding:30px 24px 30px;transform:rotate(-1.4deg);box-shadow:0 8px 18px rgba(0,0,0,.14);position:relative}
-.note::before{content:"";position:absolute;top:-9px;left:50%;width:20px;height:20px;border-radius:50%;background:#c0452f;box-shadow:inset -3px -3px 4px rgba(0,0,0,.3)}
-.note h3{font-size:30px;line-height:30px;margin-bottom:0}
-.note p{line-height:30px}
+/* every photo in the same frame */
+.photo{background:#fff;padding:11px;box-shadow:0 8px 20px rgba(0,0,0,.16);transform:rotate(-1.2deg)}
+.photo:nth-child(even){transform:rotate(1.2deg)}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.photo figcaption{font-size:15px;line-height:1.35;text-align:center;padding:10px 4px 2px}
+.photo figcaption a{color:var(--denim);font-weight:700}
+.photo.logo img{object-fit:contain;aspect-ratio:1;background:#f2efe9}
 
-/* field hockey turf */
-.pitch{background:var(--turf);color:#fff;padding:34px 28px 150px;position:relative;overflow:hidden;border:4px solid #fff;outline:10px solid var(--turf);margin:10px}
-.pitch h3{font-size:38px;margin-bottom:8px}
-.pitch p{max-width:27em}
-.circle{position:absolute;left:50%;bottom:0;width:340px;height:120px;transform:translateX(-50%);border:4px solid #fff;border-bottom:0;border-radius:170px 170px 0 0}
-.circle::before{content:"";position:absolute;inset:-26px -26px 0;border:3px dashed rgba(255,255,255,.7);border-bottom:0;border-radius:200px 200px 0 0}
-.circle::after{content:"";position:absolute;left:calc(50% - 7px);bottom:42px;width:14px;height:14px;border-radius:50%;background:#fff}
+.hero{display:grid;grid-template-columns:1fr 290px;gap:44px;align-items:center}
+.hero p{font-size:20px;margin-top:18px;max-width:27em}
+.patches{display:grid;grid-template-columns:repeat(3,104px);gap:20px 16px;list-style:none;margin-top:28px}
+.patches li{text-align:center;font-weight:500;font-size:15px;line-height:1.25}
+.patches span{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 9px;border-radius:50%;background:var(--paper);font-size:34px;line-height:1;outline:2px dashed var(--thread);outline-offset:-6px;box-shadow:0 4px 8px rgba(0,0,0,.28)}
+.patches li:nth-child(odd) span{transform:rotate(-6deg)}
+.patches li:nth-child(even) span{transform:rotate(5deg)}
 
-/* swing tag */
-.tag{background:#fff;padding:26px 26px 26px 54px;clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 50%);position:relative}
-.tag::before{content:"";position:absolute;left:20px;top:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
-.tag h3,.margin h3{font-size:31px;margin-bottom:8px}
-.margin{border-top:4px solid var(--ink);padding-top:16px}
-.margin .pen{color:#b23f2b;margin-top:12px;transform:rotate(-2deg)}
+.btn{display:inline-block;background:var(--thread);color:var(--ink)!important;text-decoration:none;font-weight:700;padding:13px 28px;margin-top:30px}
+.btn:hover{background:#fff}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--thread);outline-offset:3px}
 
-/* jeans back pocket */
-.pocket{background:var(--denim) repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px);color:#fff;width:100%;max-width:640px;padding:14px 14px 68px;clip-path:polygon(0 0,100% 0,100% calc(100% - 56px),50% 100%,0 calc(100% - 56px))}
-.pocket>div{border:3px dashed var(--thread);padding:30px 28px;text-align:center}
-.pocket h2{font-size:38px;margin-bottom:12px}
+.part{padding-top:76px}
+.part>h2{margin-bottom:34px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.row+.row,.panel+.row,.row+.panel,.open+.row{margin-top:48px}
+.row.flip>:first-child{order:2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.row.same{align-items:stretch}
+.open{border-left:5px solid var(--thread);padding:4px 0 4px 18px;margin-top:30px;font-weight:500}
 
-footer{padding:60px 0 70px;text-align:center}
-footer h2{font-size:clamp(34px,7vw,50px)}
-footer p{margin-top:12px}
-@media(max-width:560px){.label{grid-template-columns:1fr}.size{border-left:0;border-top:3px solid var(--ink);padding:18px}}
-.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin-top:22px}
-.chips li{border:2px dashed var(--thread);padding:3px 14px;font-weight:500;font-size:15px}
-.part>h2{margin-bottom:32px}
-.now{display:flex;justify-content:center}
-.pocket h3{font-size:36px;margin-bottom:10px}
-.part .pitch{margin-top:44px}
-.proof{display:block;width:100%;max-width:520px;height:auto;margin:30px auto 0;border:10px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.16);transform:rotate(-1deg)}
-.polaroid{padding-bottom:12px}
-.logo{display:block;width:130px;height:auto;margin:0 auto 14px;mix-blend-mode:multiply}
-.pocket p+p{margin-top:10px}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:24px}
-.links a{background:var(--denim);color:#fff;text-decoration:none;font-weight:700;padding:12px 28px;outline:2px dashed var(--thread);outline-offset:-6px}
-.links a:hover{background:var(--ink)}
-.links a:focus-visible{outline:3px solid var(--thread);outline-offset:2px}
-.pocket a{color:#fff;font-weight:700;text-underline-offset:4px;text-decoration-color:var(--thread)}
-.pocket h3.project{font-size:28px;margin-top:26px;padding-top:22px;border-top:2px dashed var(--thread)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
-.pair img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:8px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.16)}
-.pair img:first-child{transform:rotate(-1deg)}
-.pair img:last-child{transform:rotate(1deg)}
-@media(max-width:560px){.pair{gap:8px}.pair img{border-width:4px}}
+.game{text-align:center}
+.game h3{margin-bottom:2px}
+.game .pairname{font:700 29px/1.15 Rokkitt,serif;margin:16px 0 2px}
+.game p+p{margin-top:2px}
+.game .opts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.game button{font:700 18px Archivo,sans-serif;background:#fff;color:var(--ink);border:0;padding:13px 24px;min-width:104px;cursor:pointer}
+.game button:hover:enabled{background:var(--thread)}
+.game button.good{background:#8fd3a5}.game button.bad{background:#f0a396}
+.game button:disabled{cursor:default;opacity:1;color:var(--ink)}
+.game p.say{min-height:28px;margin-top:16px}
+
+.invest svg{display:block;width:100%;height:64px;margin-bottom:18px}
+.invest p{max-width:36em}
+
+footer{margin-top:84px;text-align:center}
+footer p{max-width:30em;margin:14px auto 0}
+footer .links{margin-top:4px}
+
+@media(max-width:700px){
+.hero,.row{grid-template-columns:1fr}
+.row.flip>:first-child{order:0}
+.hero .photo{max-width:300px}
+.patches{grid-template-columns:repeat(3,1fr);gap:20px 8px}
+.row{gap:26px}
+.label,.panel{padding:30px 26px}
+.game button{min-width:0;padding:13px 15px}
+.part{padding-top:60px}
+}
 </style>
 </head>
 <body>
-<header>
+<header class="denim">
   <div class="wrap hero">
     <div>
       <h1>Hi, I'm Félix.</h1>
       <p>I'm a second year E-Business student at EPHEC, in Belgium. I've been selling online since I was 14, and I like turning an idea into something people actually buy.</p>
-      <ul class="chips" aria-label="Business interests">
-        <li>Reselling</li><li>E-commerce</li><li>AI tools</li><li>Upcycling</li>
+      <ul class="patches" aria-label="What I've done and what I do">
+        <li><span aria-hidden="true">👟</span>200+ pairs of sneakers sold</li>
+        <li><span aria-hidden="true">🏆</span>Top 20 mini-company in Belgium</li>
+        <li><span aria-hidden="true">🌿</span>Found my own gardening clients</li>
+        <li><span aria-hidden="true">👖</span>Creating a kids' brand</li>
+        <li><span aria-hidden="true">🤖</span>Building my own AI tools</li>
+        <li><span aria-hidden="true">📈</span>Investing <br>since 18</li>
       </ul>
+      <a class="btn" href="#talk">Let's talk</a>
     </div>
-    <figure class="polaroid">
-      <img class="photo" src="photo-soiree.jpg" alt="Félix and two friends at a black tie evening" width="460" height="562">
+    <figure class="photo">
+      <img src="photo-soiree.jpg" alt="Félix and two friends at a black tie evening">
     </figure>
   </div>
 </header>
 
 <main class="wrap">
   <section class="part">
-    <h2>1. What I've done</h2>
+    <h2>1. What I already have</h2>
 
-    <div class="shoebox">
+    <div class="row">
+      <figure class="photo"><img src="stand.jpg" alt="Félix at the Sneak Flexx stand at a sneaker fair in Brussels"></figure>
       <div class="label">
-        <div>
-          <h3>Reselling sneakers</h3>
-          <p>I started at 14: the first pair came from a raffle and I sold it the same evening. Then came online releases, Discord groups and shop openings. It taught me how scarcity creates demand, and how fast a market can drop.</p>
-        </div>
-        <div class="size"><b>200+</b><span>pairs sold</span><div class="bars" aria-hidden="true"></div></div>
+        <b class="n">200+</b><p class="of">pairs sold</p>
+        <h3>Reselling sneakers</h3>
+        <p>I started at 14: the first pair came from a raffle and I sold it the same evening. Then came online releases, Discord groups and shop openings. It taught me how scarcity creates demand, and how fast a market can drop.</p>
       </div>
     </div>
 
-    <img class="proof" src="stand.jpg" alt="My Sneak Flexx stand at a sneaker fair in Brussels" width="960" height="1200" loading="lazy">
+    <div class="panel denim game" style="margin-top:48px" aria-labelledby="gt">
+      <h3 id="gt">Guess what I sold them for</h3>
+      <p id="step"></p>
+      <p class="pairname" id="pn"></p>
+      <p id="bought"></p>
+      <div class="opts" id="opts"></div>
+      <p class="say" id="say" aria-live="polite"></p>
+    </div>
 
-    <div class="duo">
-      <div class="kraft"><div>
-        <img class="logo" src="zipolo.jpg" alt="Zipolo logo, Toujours au chaud" loading="lazy">
+    <div class="row flip">
+      <figure class="photo logo"><img src="zipolo.jpg" alt="Zipolo logo, Toujours au chaud"><figcaption>Our logo: "always warm"</figcaption></figure>
+      <div class="label">
+        <b class="n">Top 20</b><p class="of">in Belgium</p>
         <h3>Zipolo firelighters</h3>
-        <p>My high school mini-company, made from egg cartons, wax and wood shavings. We handled the product, the packaging and the sales at Christmas markets and school events. It reached the top 20 in Belgium, with a pitch on stage.</p>
-      </div></div>
-      <div class="note">
-        <h3>Garden and roof jobs</h3>
-        <p>One Facebook post filled a whole month with work: gardening, roof cleaning and gutter cleaning. After that, clients came by word of mouth. I learned to make a quote, negotiate and keep my price.</p>
+        <p>My high school mini-company, made from egg cartons, wax and wood shavings. We handled the product, the packaging and the sales at Christmas markets and school events. It ended with a pitch on stage.</p>
       </div>
     </div>
-    <div class="pair">
-      <img src="roof-cleaning.jpg" alt="Cleaning a chimney and tiled roof from a roof ladder" loading="lazy">
-      <img src="roof.jpg" alt="View from the roof with a ladder and boots, during a cleaning job" loading="lazy">
+
+    <div class="row">
+      <div class="two">
+        <figure class="photo"><img src="roof-cleaning.jpg" alt="Cleaning a chimney and tiled roof from a roof ladder"></figure>
+        <figure class="photo"><img src="roof.jpg" alt="View from the roof with a ladder and boots, during a cleaning job"></figure>
+      </div>
+      <div class="label">
+        <b class="n">1 post</b><p class="of">on Facebook filled my whole month</p>
+        <h3>Garden and roof jobs</h3>
+        <p>Gardening, roof and gutter cleaning, for people in my area. After that first post, clients came by word of mouth. I learned to make a quote, negotiate and keep my price.</p>
+      </div>
     </div>
   </section>
 
   <section class="part">
-    <h2>2. What I do now</h2>
+    <h2>2. What I'm creating</h2>
 
-    <div class="now">
-      <div class="pocket"><div>
-        <h3>Jineu, in Australia</h3>
-        <p>Jineu is my cousin's shop for children's clothing. She picks vintage and second-hand pieces one by one in Europe, for families in Australia.</p>
-        <p><a href="https://jineu.com/" target="_blank" rel="noopener">jineu.com</a></p>
-        <h3 class="project">Our project: an upcycling brand</h3>
-        <p>With my cousin and her brother, we're creating our own kids' clothing brand, made from old jeans. Today, Jineu sells pieces picked second-hand. The idea is to go one step further and make our own, while keeping them sustainable.</p>
+    <div class="row">
+      <div class="pocket denim"><div>
+        <h3>A kids' brand made from old jeans</h3>
+        <p>My cousin has <a href="https://jineu.com/" target="_blank" rel="noopener">Jineu</a>, a shop in Australia with vintage and second-hand clothes for kids. With her and her brother, we're creating our own upcycling brand.</p>
         <p>We're still in the preparation phase, so nothing is on sale yet.</p>
       </div></div>
+      <figure class="photo"><img src="jineu.jpg" alt="A Jineu outfit: blue T-shirt, two-tone jeans and green sneakers"><figcaption>An outfit from my cousin's shop, <a href="https://www.instagram.com/jineu_studio/" target="_blank" rel="noopener">@jineu_studio</a></figcaption></figure>
     </div>
+    <p class="open">I'd love to talk to you if you know how to build a brand and have some advice for me.</p>
 
-    <div class="duo">
-      <div class="tag">
-        <h3>Reselling</h3>
-        <p>I buy and resell second-hand clothes, mostly on Vinted. The work is in knowing what people look for and spotting it at the right price.</p>
+    <div class="row same">
+      <div class="label">
+        <h3>A deal-finder</h3>
+        <p>I buy and resell second-hand clothes, mostly on Vinted. The work is in knowing what people look for and spotting it at the right price, so I'm building a tool that helps me do it.</p>
       </div>
-      <div class="margin">
-        <h3>AI tools</h3>
+      <div class="label">
+        <h3>My own AI system</h3>
         <p>I build my own AI tools and small automations. My notes and projects give the AI context, so its answers fit my situation and are less generic.</p>
       </div>
     </div>
 
-    <div class="pitch">
-      <h3>Field hockey and skiing</h3>
-      <p>I've played hockey since I was a child and I still play today. I also love skiing. Tennis and swimming are part of it too.</p>
-      <div class="circle" aria-hidden="true"></div>
-    </div>
-    <div class="pair">
-      <img src="hockey.jpg" alt="A field hockey match, stick raised" loading="lazy">
-      <img src="ski.jpg" alt="Walking up a snowy couloir with skis on the backpack" loading="lazy">
+    <div class="panel denim invest" style="margin-top:48px">
+      <svg viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L60 48 L110 54 L170 36 L230 44 L290 26 L340 40 L400 22 L460 30 L520 14 L600 6" fill="none" stroke="#e0a04e" stroke-width="3" stroke-dasharray="9 6" vector-effect="non-scaling-stroke"/></svg>
+      <h3>Investing</h3>
+      <p>I started investing at 18, in stocks and ETFs, with a bit every month. I even built an AI tool that follows my portfolio and compares it with the MSCI World.</p>
+      <p>I can talk about it for hours. If you invest too, we'll get along.</p>
     </div>
   </section>
 
-  <footer>
-    <h2>What are you working on?</h2>
-    <p class="links">
-      <a href="https://www.linkedin.com/in/f%C3%A9lix-quarre-944567385/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.instagram.com/felix_quarre/" target="_blank" rel="noopener">Instagram</a>
-    </p>
-  </footer>
+  <section class="part">
+    <h2>3. When I'm not working</h2>
+    <div class="row">
+      <div class="two">
+        <figure class="photo"><img src="hockey.jpg" alt="A field hockey match, stick raised"><figcaption>Field hockey</figcaption></figure>
+        <figure class="photo"><img src="ski.jpg" alt="Walking up a snowy couloir with skis on the backpack"><figcaption>Skiing</figcaption></figure>
+      </div>
+      <div class="label">
+        <h3>Always some sport</h3>
+        <p>I've played hockey since I was a child and I still play today. I also love skiing. Tennis and swimming are part of it too.</p>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="denim" id="talk">
+  <div class="wrap">
+    <h2>What are you working on?</h2>
+    <p>Feel free to send me a message. I'll be happy to reply and to connect with people who share the same values.</p>
+    <div class="links">
+      <a class="btn" href="https://www.linkedin.com/in/f%C3%A9lix-quarre-944567385/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://www.instagram.com/felix_quarre/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+<script>
+var G=[["Jordan 1 High Lucky Green","my very first pair",170,[195,245,320],245],["Dunk Low Alternate Kentucky","",110,[140,180,230],230],["Jordan 1 High Lost & Found","",180,[260,350,440],350],["Jordan 1 High Atmosphere","",170,[260,310,360],260],["Jordan 4 Levi's Denim","",834,[920,1100,1350],1350]],i=0,ok=0,$=function(x){return document.getElementById(x)};
+function eur(n){return "€"+n.toLocaleString("en-GB")}
+function show(){var g=G[i];$("step").textContent=(i+1)+" of "+G.length;$("pn").textContent=g[0];$("bought").textContent="I bought it for "+eur(g[2])+(g[1]?" ("+g[1]+")":"");$("say").textContent="";$("opts").replaceChildren();
+g[3].forEach(function(p){var b=document.createElement("button");b.textContent=eur(p);b.dataset.p=p;b.onclick=function(){pick(p)};$("opts").append(b)})}
+function pick(p){var g=G[i],d=g[4]-g[2];if(p===g[4])ok++;
+[].forEach.call($("opts").children,function(b){b.disabled=true;if(+b.dataset.p===g[4])b.className="good";else if(+b.dataset.p===p)b.className="bad"});
+$("say").textContent=(p===g[4]?"Yes! ":"No, "+eur(g[4])+". ")+(d<0?"I lost "+eur(-d)+" on that one.":"That's "+eur(d)+" of profit.");
+var n=document.createElement("button");n.textContent=i<G.length-1?"Next":"My score";n.onclick=function(){i++;i<G.length?show():end()};$("opts").append(n);n.focus({preventScroll:true})}
+function end(){$("step").textContent="";$("pn").textContent="You got "+ok+" out of "+G.length;$("bought").textContent=ok>3?"You could resell sneakers. Come and talk to me.":"It took me 200+ pairs to learn. Come and I'll tell you how.";$("say").textContent="";$("opts").replaceChildren();var b=document.createElement("button");b.textContent="Play again";b.onclick=function(){i=ok=0;show()};$("opts").append(b)}
+show();
+</script>
 </body>
 </html>
